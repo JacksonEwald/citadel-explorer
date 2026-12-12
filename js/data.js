@@ -46,7 +46,7 @@ export const COMPONENTS = {
     mayNot: ['Take any action on the ecosystem.'],
     links: [['nightwatch', 'shares observations with'], ['operator', 'reports to'], ['town', 'feeds']],
     events: [], decisions: ['D-001'],
-    buildNote: 'Being written by hand in Python: collectors, models, change detection, reports and a read-only API, with 13 acceptance criteria (own Linux service and identity, cannot act, security tested).',
+    buildNote: 'Being written in Python: collectors, models, change detection, reports and a read-only API, with 13 acceptance criteria (own Linux service and identity, cannot act, security tested).',
   },
   nightwatch: {
     name: 'Nightwatch', division: 'watchtower', build: 'designed',
