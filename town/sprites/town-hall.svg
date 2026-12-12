@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 280" width="300" height="280">
+  <defs>
+    <pattern id="brick" width="24" height="12" patternUnits="userSpaceOnUse">
+      <rect width="24" height="12" fill="#8E4B2E"/>
+      <rect x="1" y="1" width="22" height="4.5" fill="#9A5536"/>
+      <line x1="0" y1="5.75" x2="24" y2="5.75" stroke="#5E2F1C" stroke-width="1"/>
+      <line x1="0" y1="11.75" x2="24" y2="11.75" stroke="#5E2F1C" stroke-width="1"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#5E2F1C"/>
+      <line x1="12" y1="6" x2="12" y2="12" stroke="#5E2F1C"/>
+    </pattern>
+  </defs>
+  <ellipse cx="150" cy="270" rx="140" ry="8" fill="#2B2826" opacity=".25"/>
+  <!-- flagpole -->
+  <rect x="268" y="40" width="4" height="230" fill="#4A3426"/>
+  <circle cx="270" cy="38" r="4" fill="#D9A441"/>
+  <polygon points="272,46 300,54 272,62" fill="#D9A441"/>
+  <polygon points="272,52 290,54 272,58" fill="#8E4B2E"/>
+  <!-- tower -->
+  <rect x="122" y="44" width="56" height="70" fill="#D8C7A3"/>
+  <rect x="122" y="44" width="4" height="70" fill="#A5835E"/>
+  <rect x="174" y="44" width="4" height="70" fill="#A5835E"/>
+  <polygon points="114,46 150,8 186,46" fill="#4A3426"/>
+  <rect x="146" y="0" width="8" height="10" fill="#4A3426"/>
+  <path d="M136 62 L136 82 Q150 70 164 82 L164 62 Z" fill="#2B2826"/>
+  <path d="M141 80 Q150 70 159 80 L159 82 L141 82 Z" fill="#D9A441"/>
+  <circle cx="150" cy="98" r="11" fill="#EFE6D2" stroke="#4A3426" stroke-width="2.5"/>
+  <line x1="150" y1="98" x2="150" y2="90" stroke="#2B2826" stroke-width="1.8"/>
+  <line x1="150" y1="98" x2="156" y2="101" stroke="#2B2826" stroke-width="1.8"/>
+  <!-- main body -->
+  <rect x="36" y="112" width="228" height="154" fill="url(#brick)"/>
+  <rect x="30" y="104" width="240" height="10" fill="#4A3426"/>
+  <rect x="36" y="188" width="228" height="6" fill="#D8C7A3"/>
+  <!-- upper windows -->
+  <g fill="#3A3530">
+    <rect x="58" y="126" width="26" height="40"/><rect x="137" y="126" width="26" height="40"/><rect x="216" y="126" width="26" height="40"/>
+  </g>
+  <g fill="#F2C66D" opacity=".5">
+    <rect x="58" y="126" width="26" height="40"/><rect x="137" y="126" width="26" height="40"/><rect x="216" y="126" width="26" height="40"/>
+  </g>
+  <g fill="#D8C7A3">
+    <rect x="54" y="120" width="34" height="6"/><rect x="133" y="120" width="34" height="6"/><rect x="212" y="120" width="34" height="6"/>
+    <rect x="56" y="166" width="30" height="4"/><rect x="135" y="166" width="30" height="4"/><rect x="214" y="166" width="30" height="4"/>
+  </g>
+  <g stroke="#4A3426" stroke-width="2"><line x1="71" y1="126" x2="71" y2="166"/><line x1="150" y1="126" x2="150" y2="166"/><line x1="229" y1="126" x2="229" y2="166"/></g>
+  <!-- sign -->
+  <rect x="92" y="170" width="116" height="22" fill="#3A2A1F" stroke="#2B2826" stroke-width="2"/>
+  <!-- lower windows -->
+  <g fill="#3A3530"><rect x="54" y="206" width="34" height="44"/><rect x="212" y="206" width="34" height="44"/></g>
+  <g fill="#F2C66D" opacity=".5"><rect x="54" y="206" width="34" height="44"/><rect x="212" y="206" width="34" height="44"/></g>
+  <g stroke="#4A3426" stroke-width="2"><line x1="71" y1="206" x2="71" y2="250"/><line x1="229" y1="206" x2="229" y2="250"/><line x1="54" y1="228" x2="88" y2="228"/><line x1="212" y1="228" x2="246" y2="228"/></g>
+  <!-- double door -->
+  <path d="M122 266 L122 214 Q150 196 178 214 L178 266 Z" fill="#D8C7A3"/>
+  <path d="M127 266 L127 216 Q150 202 173 216 L173 266 Z" fill="#4A3426"/>
+  <line x1="150" y1="206" x2="150" y2="266" stroke="#2B2826" stroke-width="2"/>
+  <circle cx="146" cy="240" r="2" fill="#D9A441"/><circle cx="154" cy="240" r="2" fill="#D9A441"/>
+  <!-- steps -->
+  <rect x="112" y="266" width="76" height="5" fill="#A5835E"/>
+  <rect x="106" y="271" width="88" height="5" fill="#8A6A4A"/>
+</svg>

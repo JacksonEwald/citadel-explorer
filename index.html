@@ -9,6 +9,7 @@
 <title>Citadel Explorer</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230e110f'/%3E%3Cpath d='M3 13V6l2-2v2h2V3h2v3h2V4l2 2v7z' fill='%235fae7b'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/town.css">
 </head>
 <body>
 <header class="top">
@@ -20,6 +21,7 @@
   <div class="top-r">
     <span class="pill" id="overall">Nominal</span>
     <span class="clock" title="Simulated clock. It only moves when you act."><span class="muted">sim</span> <span id="clock">14:12:00</span></span>
+    <button class="btn sm" id="town-btn" type="button">Town view</button>
     <button class="btn ghost sm" id="reset" type="button">Reset</button>
   </div>
 </header>
@@ -109,6 +111,7 @@
     </div>
   </div>
 </main>
+<div class="town-ov" id="town" hidden role="dialog" aria-label="The Citadel town view (simulated data)"></div>
 <footer class="foot muted small">Citadel Explorer &middot; simulated, fictional data &middot; &copy; 2026 JacksonEwald, all rights reserved</footer>
 <script type="module" src="js/main.js"></script>
 </body>

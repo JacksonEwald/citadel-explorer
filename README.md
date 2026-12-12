@@ -16,6 +16,7 @@ resume can explore the architecture instead of reading claims about it.
 | **Scenarios** | Five repeatable, fictional scenarios (suspicious activity, security audit, service failure, network anomaly, system recovery), each stepped through five phases. |
 | **Activity** | Every interaction you make, with time, action, component, result and status, plus the system event stream. Reset restores the start. |
 | **About** | What The Citadel is, why I'm building it, and exactly what is built versus designed. |
+| **Town view** (button in the top bar) | My real town interface (the frontier town I built as The Citadel's console), with my own buildings, running on this explorer's simulated data. Run a scenario and the sheriff raises the alarm, the jail locks a miner up, the trading post closes. |
 
 ## Honest labels
 
@@ -44,6 +45,11 @@ js/scenarios.js     the five scenarios
 js/terminal.js      command table and output
 js/views.js         Command Centre, Architecture, Scenarios, Activity
 js/main.js          tabs, terminal input, wiring
+js/town.js          the town view (ported from my real town interface)
+js/town-data.js     town layout and buildings (from the real town config, trimmed)
+css/town.css        the town's styles, scoped to the town view
+town/sprites/       my original building and prop SVGs
+town/fonts/         the town's fonts, self-hosted (SIL Open Font License)
 tests/smoke.mjs     headless browser test (desktop + phone)
 ```
 

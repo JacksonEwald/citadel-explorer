@@ -53,12 +53,35 @@ outcome. They're written so they chain:
 If a scenario needs something that isn't there (e.g. recovery with nothing contained), its first
 phase sets up the starting point and says so.
 
+## The town view
+
+The **Town view** button opens my real town interface, the frontier town I built as The Citadel's
+operator console (`other-systems/town` in the private repo), on top of the explorer.
+
+- Copied, not linked: my 19 sprites, the street layout from `town.json`, the building types from
+  `buildings.json`, the camera (drag, wheel/pinch zoom, arrow keys, fly-to) and the ledger, ported from
+  TypeScript to plain JS. Nothing in the Citadel repo changed.
+- Left out: the Mayor's key and orders, the Gate, phone notifications, the live Press feed, the
+  Theater's video player, and private names in building text (Town Hall, Press and Theater reworded).
+- Each building reads its ledger from the explorer's simulation (`buildingState()` in `js/town.js`):
+  telegraph = Watcher, sheriff = Nightwatch, jail = Warden, mine office = Manager, foreman = Foreman,
+  mine = Mine and miners, trading post = Broker, depot = Depot, town hall = Operator. The Press and
+  Theater show fixed example data.
+- Status shows on the building like `theme.json` says: a notice on the door, a red glow and an ALERT
+  poster on the sheriff, a purple glow and LOCKED UP on the jail, a dark CLOSED trading post, and
+  Town Hall's lamp lit when something waits for review.
+- Visiting a building is recorded in the Activity log. `#town` opens the town directly.
+
 ## Security of the page itself
 
 - Content Security Policy in a meta tag: `default-src 'self'`, `connect-src 'none'`,
   `form-action 'none'`, `base-uri 'none'`. No inline scripts or styles.
-- All text goes into the page through `textContent` (helper in `js/dom.js`), never `innerHTML`, so
-  whatever a visitor types is only ever text.
+- All text goes into the page through `textContent` (helper in `js/dom.js`), so whatever a visitor
+  types is only ever text. The one `innerHTML` is the town's static terrain and wire art, built from
+  my own numbers with no visitor input.
+- Positions are set through the CSS object model (`el.style.cssText`), which the CSP allows; style
+  attributes in markup would be blocked.
+- Fonts are self-hosted, so the page still makes no outside requests.
 - `frame-ancestors` can't be set from a meta tag, and GitHub Pages doesn't let me set headers. That's
   acceptable for a read-only demo with nothing to click-jack.
 
@@ -67,7 +90,9 @@ phase sets up the starting point and says so.
 `tests/smoke.mjs` drives headless Chromium at desktop (1440×900) and phone (390×844) sizes: every
 tab, all documented commands, refusal and unknown-command errors, tab completion, history, every
 scenario, the audit's 13 checks, the activity log, reset, no horizontal page scroll, no outside
-network requests and no page errors. 21 checks per size, 42 in total.
+network requests and no page errors, plus the town view (12 buildings, fonts loaded, scenario
+flags on the sheriff and jail, the jail's ledger, walking the street, back button, `#town` link).
+32 checks per size, 64 in total.
 
 ## Hosting
 

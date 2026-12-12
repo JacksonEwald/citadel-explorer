@@ -1,0 +1,120 @@
+/* The town view: styles from my real town interface (other-systems/town/src/town.css),
+   scoped under .town-ov so they never touch the explorer. Fonts are self-hosted (SIL OFL, see town/fonts). */
+@font-face { font-family: "Holtwood One SC"; font-style: normal; font-weight: 400; font-display: swap; src: url(../town/fonts/holtwood-one-sc-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 400; font-display: swap; src: url(../town/fonts/source-serif-4-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 600; font-display: swap; src: url(../town/fonts/source-serif-4-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Courier Prime"; font-style: normal; font-weight: 400; font-display: swap; src: url(../town/fonts/courier-prime-latin-400-normal.woff2) format("woff2"); }
+
+body.town-open { overflow: hidden; }
+.town-ov {
+  --sand: #D8C7A3; --timber: #8A6A4A; --walnut: #4A3426; --iron: #8E4B2E; --olive: #6F7350;
+  --amber: #D9A441; --charcoal: #2B2826; --paper: #EFE6D2; --ink-soft: #5B4E42;
+  --sign: "Holtwood One SC", Georgia, serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --tape: "Courier Prime", "Courier New", monospace;
+  position: fixed; inset: 0; z-index: 40; background: #C9D1CF; font-family: var(--body); color: var(--charcoal); color-scheme: light;
+}
+.town-ov[hidden] { display: none; }
+.town-ov p { margin: 0; }
+.town-ov .viewport { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; outline: none; user-select: none; -webkit-user-select: none; }
+.town-ov .viewport.dragging { cursor: grabbing; }
+.town-ov .world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.town-ov .terrain, .town-ov .wires { position: absolute; left: 0; top: 0; pointer-events: none; }
+.town-ov .wires { z-index: 600; }
+.town-ov .prop { position: absolute; pointer-events: none; }
+
+.town-ov .bld { position: absolute; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; font: inherit; }
+.town-ov .bld img { display: block; width: 100%; height: 100%; pointer-events: none; }
+.town-ov .bld .signtext { position: absolute; display: flex; align-items: center; justify-content: center; font-family: var(--sign); color: var(--sand); letter-spacing: .06em; white-space: nowrap; overflow: hidden; line-height: 1; pointer-events: none; }
+.town-ov .bld:hover img, .town-ov .bld:focus-visible img { filter: drop-shadow(0 0 10px rgba(217,164,65,.85)); }
+.town-ov .bld:focus-visible { outline: none; }
+.town-ov .bld.selected img { filter: drop-shadow(0 0 4px #D9A441) drop-shadow(0 0 16px rgba(217,164,65,.9)); }
+/* status on the building itself (from theme.json: notice on the door, wanted poster, chain on the jail) */
+.town-ov .bld[data-status="alert"] img { filter: drop-shadow(0 0 6px rgba(166,58,43,.9)) drop-shadow(0 0 18px rgba(166,58,43,.55)); }
+.town-ov .bld[data-status="contained"] img { filter: drop-shadow(0 0 6px rgba(94,75,110,.95)) drop-shadow(0 0 16px rgba(94,75,110,.6)); }
+.town-ov .bld[data-status="offline"] img { filter: grayscale(.7) brightness(.8); }
+.town-ov .flag { position: absolute; left: 50%; top: -6px; transform: translateX(-50%) rotate(-3deg); padding: 3px 7px; font: 700 13px/1 var(--tape); letter-spacing: .08em; white-space: nowrap;
+  background: #F4ECDA; color: var(--charcoal); border: 2px solid var(--charcoal); box-shadow: 2px 2px 0 rgba(43,40,38,.35); pointer-events: none; }
+.town-ov .flag[hidden] { display: none; }
+.town-ov .flag.fl-alert { background: #A63A2B; color: #F4ECDA; }
+.town-ov .flag.fl-warning { background: #F4ECDA; box-shadow: 2px 2px 0 #D9A441; }
+.town-ov .flag.fl-contained { background: #5E4B6E; color: #F4ECDA; }
+.town-ov .flag.fl-offline { background: var(--charcoal); color: #F4ECDA; }
+.town-ov .bld .look { position: absolute; display: none; pointer-events: none; }
+.town-ov .bld[data-look="lamp"] .look-lamp { display: block; background: radial-gradient(ellipse at 50% 50%, rgba(255,214,120,.95), rgba(242,198,109,.45) 60%, transparent 80%); mix-blend-mode: screen; }
+.town-ov .bld[data-look="lamp"] .look-desk { display: flex; align-items: center; justify-content: center; font: 700 9px/1 var(--tape); letter-spacing: .08em; border: 1.5px solid #2B2826; background: #F4ECDA; color: #2B2826; box-shadow: 2px 2px 0 #D9A441; transform: rotate(3deg); }
+
+/* HUD */
+.town-ov .hud { position: absolute; inset: 0; pointer-events: none; }
+.town-ov .hud > * { pointer-events: auto; }
+.town-ov .board { position: absolute; top: max(12px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 10px 16px; background: #6E5238; border: 3px solid var(--walnut); box-shadow: 0 3px 0 rgba(43,40,38,.35); }
+.town-ov .board-name { font-family: var(--sign); font-size: 22px; color: var(--paper); letter-spacing: .05em; margin-right: auto; }
+.town-ov .signpost { display: flex; flex-wrap: wrap; gap: 6px; }
+.town-ov .signpost button, .town-ov .zoom button, .town-ov .back-btn { font: 600 15px var(--body); color: var(--charcoal); background: var(--paper); border: 2px solid var(--walnut); padding: 5px 12px; cursor: pointer; }
+.town-ov .back-btn { background: var(--amber); white-space: nowrap; }
+.town-ov .signpost button:hover, .town-ov .zoom button:hover { background: #F6EEDC; }
+.town-ov button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.town-ov .town-clock { font: 600 14px var(--tape); color: var(--paper); white-space: nowrap; padding: 0 6px; }
+.town-ov .zoom { position: absolute; right: max(12px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 6px; }
+.town-ov .zoom button { width: 44px; height: 44px; padding: 0; font-size: 22px; }
+.town-ov .hint { position: absolute; left: 50%; transform: translateX(-50%); bottom: max(12px, env(safe-area-inset-bottom)); margin: 0; padding: 5px 12px;
+  font: 13px var(--tape); color: var(--paper); background: rgba(43,40,38,.72); white-space: nowrap; pointer-events: none; }
+.town-ov .div-watchtower { color: #3F5F7A; } .town-ov .div-coalmine { color: var(--iron); } .town-ov .div-operator { color: var(--walnut); } .town-ov .div-other-systems { color: #4C6A3B; }
+
+/* the ledger */
+.town-ov .ledger { position: absolute; top: 92px; right: max(12px, env(safe-area-inset-right)); bottom: 12px; width: min(420px, 40vw);
+  display: flex; flex-direction: column; background: var(--paper); border: 8px solid var(--timber); outline: 2px solid var(--walnut); box-shadow: 0 6px 18px rgba(43,40,38,.35); }
+.town-ov .ledger[hidden] { display: none; }
+.town-ov .lg-head { position: relative; padding: 14px 44px 12px 18px; border-bottom: 2px solid #CDBF9F; display: flex; flex-direction: column; gap: 6px; }
+.town-ov .lg-head h2 { margin: 0; font: 400 28px var(--sign); color: var(--walnut); letter-spacing: .04em; outline: none; line-height: 1.1; }
+.town-ov .lg-div { font: 12.5px var(--tape); letter-spacing: .08em; text-transform: uppercase; }
+.town-ov .lg-status { display: flex; align-items: center; gap: 12px; }
+.town-ov .lg-clock { font: 12.5px var(--tape); color: var(--ink-soft); }
+.town-ov .lg-close { position: absolute; top: 8px; right: 10px; width: 34px; height: 34px; border: 0; background: none; font-size: 28px; line-height: 1; cursor: pointer; color: var(--walnut); }
+.town-ov .lg-body { flex: 1; overflow-y: auto; padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 16px; overscroll-behavior: contain; }
+.town-ov .lg-about { margin: 0; font-size: 15.5px; line-height: 1.5; }
+.town-ov .tpill { display: inline-flex; align-items: center; gap: 6px; font: 600 14px var(--body); white-space: nowrap; }
+.town-ov .tpill::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--c); border: 1.5px solid var(--charcoal); }
+.town-ov .lg-notice { border: 1px solid #B9A57F; background: #F6EEDA; padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; box-shadow: 2px 3px 0 #C9B68E; }
+.town-ov .lg-notice b { font-size: 15.5px; }
+.town-ov .lg-notice p { margin: 0; font-size: 14.5px; line-height: 1.45; }
+.town-ov .lg-notice-meta { font: 12px var(--tape); letter-spacing: .06em; color: var(--ink-soft); }
+.town-ov .lg-notice.lv-alert { border-left: 6px solid #A63A2B; } .town-ov .lg-notice.lv-alert .lg-notice-meta { color: #A63A2B; }
+.town-ov .lg-notice.lv-warning { border-left: 6px solid #D9A441; }
+.town-ov .lg-notice.lv-info { border-left: 6px solid var(--timber); }
+.town-ov .lg-table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.town-ov .lg-table th, .town-ov .lg-table td { text-align: left; padding: 7px 0; border-bottom: 1px solid #DCCFB1; vertical-align: top; }
+.town-ov .lg-table th { font-weight: 400; color: var(--ink-soft); width: 46%; padding-right: 10px; }
+.town-ov .lg-sec { display: flex; flex-direction: column; gap: 8px; }
+.town-ov .lg-sec h3 { margin: 0; font: 400 16px var(--sign); color: var(--walnut); letter-spacing: .05em; display: flex; align-items: center; gap: 8px; }
+.town-ov .lg-count { font: 600 13px var(--body); background: var(--walnut); color: var(--paper); border-radius: 10px; padding: 0 8px; letter-spacing: 0; }
+.town-ov .lg-workers { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.town-ov .lg-workers li { border: 1px solid #DCCFB1; background: #F6EFDD; padding: 8px 10px; display: flex; flex-direction: column; gap: 1px; }
+.town-ov .lg-w-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.town-ov .lg-w-role { font-size: 13.5px; color: var(--ink-soft); }
+.town-ov .lg-w-job { font-size: 14.5px; }
+.town-ov .lg-empty { margin: 0; font-size: 14.5px; color: var(--ink-soft); font-style: italic; }
+.town-ov .lg-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.town-ov .lg-label { font: 12.5px var(--tape); letter-spacing: .08em; text-transform: uppercase; color: #4C6A3B; }
+.town-ov .lg-cols div + div .lg-label { color: #A63A2B; }
+.town-ov .lg-rules ul { margin: 4px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.45; display: flex; flex-direction: column; gap: 3px; }
+.town-ov .lg-tape { list-style: none; margin: 0; padding: 10px 12px; background: var(--charcoal); color: var(--paper); font: 13px/1.45 var(--tape); display: flex; flex-direction: column; gap: 6px; }
+.town-ov .lg-tape li { display: grid; grid-template-columns: 70px 1fr; column-gap: 8px; }
+.town-ov .lg-tape .t { color: var(--amber); grid-row: span 2; }
+.town-ov .lg-tape .ty { color: #B9B0A2; font-size: 12px; }
+.town-ov .lg-mock { margin: 0; font: 12px var(--tape); color: var(--ink-soft); }
+.town-ov .lg-nav { display: flex; justify-content: space-between; gap: 8px; padding: 10px 12px; border-top: 2px solid #CDBF9F; background: #E8DCC2; }
+.town-ov .lg-nav button { font: 600 13.5px var(--body); background: var(--paper); border: 2px solid var(--walnut); padding: 5px 10px; cursor: pointer; max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 760px) {
+  .town-ov .board { flex-wrap: wrap; gap: 8px; padding: 8px 10px; }
+  .town-ov .board-name { font-size: 16px; margin-right: auto; white-space: nowrap; }
+  .town-ov .signpost { order: 3; flex-basis: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+  .town-ov .signpost button { white-space: nowrap; font-size: 13px; padding: 4px 8px; }
+  .town-ov .back-btn { font-size: 13px; padding: 4px 8px; }
+  .town-ov .town-clock { display: none; }
+  .town-ov .zoom { display: none; }
+  .town-ov .hint { display: none; }
+  .town-ov .ledger { top: auto; left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); bottom: max(8px, env(safe-area-inset-bottom)); width: auto; height: 58vh; border-width: 6px; }
+  .town-ov .lg-cols { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" width="360" height="200">
+  <defs>
+    <pattern id="siding" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#7E4430"/>
+      <rect x="9" width="1" height="10" fill="#4E2618"/>
+    </pattern>
+  </defs>
+  <ellipse cx="180" cy="190" rx="174" ry="7" fill="#2B2826" opacity=".25"/>
+  <!-- roof with deep overhang -->
+  <polygon points="10,62 60,24 300,24 350,62" fill="#4A3426"/>
+  <rect x="6" y="60" width="348" height="6" fill="#2B2826"/>
+  <!-- brackets -->
+  <g stroke="#4A3426" stroke-width="4"><line x1="30" y1="66" x2="44" y2="84"/><line x1="330" y1="66" x2="316" y2="84"/></g>
+  <!-- walls -->
+  <rect x="40" y="66" width="280" height="104" fill="url(#siding)"/>
+  <rect x="40" y="66" width="280" height="4" fill="#2B2826" opacity=".3"/>
+  <!-- sign -->
+  <rect x="110" y="74" width="140" height="22" fill="#3A2A1F" stroke="#2B2826" stroke-width="2"/>
+  <!-- freight doors -->
+  <g>
+    <rect x="58" y="104" width="56" height="66" fill="#4A3426"/>
+    <line x1="58" y1="104" x2="114" y2="170" stroke="#2B2826" stroke-width="3"/><line x1="114" y1="104" x2="58" y2="170" stroke="#2B2826" stroke-width="3"/>
+    <rect x="246" y="104" width="56" height="66" fill="#4A3426"/>
+    <line x1="246" y1="104" x2="302" y2="170" stroke="#2B2826" stroke-width="3"/><line x1="302" y1="104" x2="246" y2="170" stroke="#2B2826" stroke-width="3"/>
+  </g>
+  <!-- ticket window -->
+  <rect x="160" y="108" width="40" height="34" fill="#4A3426"/>
+  <rect x="164" y="112" width="32" height="26" fill="#F2C66D" opacity=".55"/>
+  <!-- platform -->
+  <rect x="4" y="170" width="352" height="10" fill="#A5835E"/>
+  <rect x="4" y="180" width="352" height="4" fill="#4A3426"/>
+  <!-- crates and sacks waiting -->
+  <rect x="126" y="146" width="24" height="24" fill="#A5835E" stroke="#4A3426" stroke-width="2"/>
+  <rect x="210" y="150" width="20" height="20" fill="#A5835E" stroke="#4A3426" stroke-width="2"/>
+  <ellipse cx="236" cy="164" rx="9" ry="7" fill="#CDBB94" stroke="#8A7354"/>
+  <ellipse cx="226" cy="146" rx="7" ry="6" fill="#CDBB94" stroke="#8A7354"/>
+</svg>

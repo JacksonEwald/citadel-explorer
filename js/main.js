@@ -2,6 +2,7 @@ import { h, clear } from './dom.js';
 import * as E from './engine.js';
 import * as V from './views.js';
 import { execute, complete } from './terminal.js';
+import { openTown, closeTown, updateTown } from './town.js';
 
 const TABS = ['command-centre', 'architecture', 'terminal', 'scenarios', 'activity', 'about'];
 let tab = 'command-centre';
@@ -21,11 +22,20 @@ function render() {
   if (tab === 'scenarios') V.scenarios(root, pick);
   if (tab === 'activity') V.activity(root);
   pick = null;
+  updateTown();
   return S;
 }
 
 // go(tab, arg): arg picks a component (architecture), a scenario, or a command to run (terminal).
+const townRoot = document.getElementById('town');
 function go(t, arg) {
+  if (t === 'town') {
+    townRoot.dataset.back = tab;
+    if (location.hash !== '#town') history.replaceState(null, '', '#town');
+    openTown(townRoot, arg);
+    return;
+  }
+  closeTown(townRoot);
   if (!TABS.includes(t)) t = 'command-centre';
   if (location.hash !== `#${t}`) history.replaceState(null, '', `#${t}`);
   tab = t;
@@ -89,6 +99,8 @@ term.print([
 ]);
 
 /* ---------- shell ---------- */
+document.getElementById('town-btn').addEventListener('click', () => go('town'));
+townRoot.addEventListener('back', () => go(townRoot.dataset.back || 'command-centre'));
 document.getElementById('reset').addEventListener('click', () => {
   E.reset();
   term.clear();

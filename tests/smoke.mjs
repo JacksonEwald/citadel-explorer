@@ -85,6 +85,36 @@ for (const [label, vp] of [['desktop', { width: 1440, height: 900 }], ['phone', 
   await page.click('.tabs a[data-tab=about]');
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/${label}-6-about.png`, fullPage: true });
 
+  // Town view: the real town interface on simulated data.
+  await page.click('#town-btn');
+  await page.waitForSelector('#town .bld');
+  ok((await page.locator('#town .bld').count()) === 12, `${label}: town draws 12 buildings`);
+  await page.waitForTimeout(400);
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/${label}-7-town.png` });
+  ok(await page.evaluate(() => document.fonts.check('16px "Holtwood One SC"')), `${label}: town sign font loaded`);
+  await page.click('#town .back-btn');
+  ok(await page.isHidden('#town'), `${label}: back button closes the town`);
+  await page.click('.tabs a[data-tab=terminal]');
+  await page.fill('#term-input', 'scenario run suspicious');
+  await page.press('#term-input', 'Enter');
+  await page.click('#town-btn');
+  ok((await page.textContent('#town .bld[data-id=sheriff] .flag')) === 'ALERT', `${label}: sheriff shows ALERT after the scenario`);
+  ok((await page.textContent('#town .bld[data-id=jail] .flag')) === 'LOCKED UP', `${label}: jail shows LOCKED UP`);
+  await page.click('#town .bld[data-id=jail]', { force: true });
+  await page.waitForTimeout(800);
+  ok((await page.textContent('#town .ledger h2')) === 'JAIL', `${label}: clicking the jail opens its ledger`);
+  ok((await page.textContent('#town .ledger')).includes('miner-07'), `${label}: jail ledger lists miner-07`);
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/${label}-8-town-jail.png` });
+  await page.click('#town .lg-nav button:last-child');
+  ok((await page.textContent('#town .ledger h2')) !== 'JAIL', `${label}: walk the street to the next building`);
+  await page.click('#town .back-btn');
+  await page.click('#reset');
+  await page.goto(URL + '#town');
+  await page.waitForSelector('#town .bld');
+  ok(await page.isVisible('#town'), `${label}: #town link opens the town`);
+  ok(!(await page.locator('#town .flag:visible').count()), `${label}: fresh town has no flags`);
+  await page.click('#town .back-btn');
+
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   ok(overflow <= 0, `${label}: no horizontal page scroll (${overflow}px)`);
   const foreign = requests.filter((u) => !u.startsWith(new globalThis.URL(URL).origin) && !u.startsWith('data:'));

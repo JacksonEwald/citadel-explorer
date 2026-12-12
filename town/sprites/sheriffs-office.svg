@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" width="260" height="220">
+  <defs>
+    <pattern id="planks" width="260" height="9" patternUnits="userSpaceOnUse">
+      <rect width="260" height="9" fill="#8A6A4A"/>
+      <line x1="0" y1="8.5" x2="260" y2="8.5" stroke="#4A3426" stroke-opacity=".45"/>
+      <line x1="40" y1="2" x2="90" y2="2" stroke="#A5835E" stroke-opacity=".35"/>
+      <line x1="150" y1="5" x2="210" y2="5" stroke="#6E5238" stroke-opacity=".4"/>
+    </pattern>
+    <pattern id="boards" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#A5835E"/>
+      <line x1="11.5" y1="0" x2="11.5" y2="12" stroke="#4A3426" stroke-opacity=".5"/>
+    </pattern>
+    <pattern id="tin" width="8" height="20" patternUnits="userSpaceOnUse">
+      <rect width="8" height="20" fill="#8E4B2E"/>
+      <line x1="7.5" y1="0" x2="7.5" y2="20" stroke="#5E2F1C" stroke-opacity=".6"/>
+    </pattern>
+  </defs>
+  <ellipse cx="130" cy="206" rx="124" ry="8" fill="#2B2826" opacity=".25"/>
+  <!-- roof peeking behind the false front -->
+  <polygon points="30,60 130,34 230,60" fill="#4A3426"/>
+  <!-- false front facade -->
+  <rect x="24" y="22" width="212" height="174" fill="url(#planks)"/>
+  <rect x="18" y="14" width="224" height="10" fill="#4A3426"/>
+  <rect x="22" y="24" width="216" height="3" fill="#2B2826" opacity=".35"/>
+  <rect x="24" y="22" width="6" height="174" fill="#4A3426"/>
+  <rect x="230" y="22" width="6" height="174" fill="#4A3426"/>
+  <!-- sign board (name is drawn by the app) -->
+  <rect x="56" y="32" width="148" height="30" fill="#3A2A1F" stroke="#2B2826" stroke-width="2"/>
+  <!-- star badge -->
+  <circle cx="130" cy="88" r="16" fill="#4A3426"/>
+  <polygon points="130,74 134,84 145,84 136,91 140,102 130,95 120,102 124,91 115,84 126,84" fill="#D9A441" stroke="#8E6A22" stroke-width="1"/>
+  <!-- tin awning -->
+  <polygon points="22,112 238,112 248,130 12,130" fill="url(#tin)"/>
+  <rect x="12" y="130" width="236" height="4" fill="#5E2F1C"/>
+  <!-- windows -->
+  <g>
+    <rect x="44" y="144" width="40" height="36" fill="#4A3426"/>
+    <rect x="48" y="148" width="32" height="28" fill="#3A3530"/>
+    <rect x="48" y="148" width="32" height="28" fill="#F2C66D" opacity=".55"/>
+    <line x1="64" y1="148" x2="64" y2="176" stroke="#4A3426" stroke-width="2"/>
+    <line x1="48" y1="162" x2="80" y2="162" stroke="#4A3426" stroke-width="2"/>
+  </g>
+  <g>
+    <rect x="176" y="144" width="40" height="36" fill="#4A3426"/>
+    <rect x="180" y="148" width="32" height="28" fill="#3A3530"/>
+    <rect x="180" y="148" width="32" height="28" fill="#F2C66D" opacity=".55"/>
+    <line x1="196" y1="148" x2="196" y2="176" stroke="#4A3426" stroke-width="2"/>
+    <line x1="180" y1="162" x2="212" y2="162" stroke="#4A3426" stroke-width="2"/>
+  </g>
+  <!-- door -->
+  <rect x="112" y="140" width="36" height="56" fill="#2B2826"/>
+  <rect x="115" y="143" width="30" height="53" fill="#4A3426"/>
+  <rect x="119" y="148" width="22" height="18" fill="#3A2A1F"/>
+  <rect x="119" y="172" width="22" height="18" fill="#3A2A1F"/>
+  <circle cx="141" cy="170" r="2" fill="#D9A441"/>
+  <!-- posts -->
+  <rect x="16" y="134" width="6" height="62" fill="#4A3426"/>
+  <rect x="238" y="134" width="6" height="62" fill="#4A3426"/>
+  <!-- bench -->
+  <rect x="190" y="184" width="36" height="4" fill="#6E5238"/>
+  <rect x="192" y="188" width="3" height="8" fill="#4A3426"/>
+  <rect x="221" y="188" width="3" height="8" fill="#4A3426"/>
+  <!-- boardwalk -->
+  <rect x="8" y="196" width="244" height="10" fill="url(#boards)"/>
+  <rect x="8" y="206" width="244" height="3" fill="#4A3426"/>
+</svg>

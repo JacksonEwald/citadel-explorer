@@ -58,6 +58,7 @@ export function commandCentre(root) {
         h('button', { class: 'btn', onclick: () => go('terminal', 'security audit'), text: 'Run a security audit' }),
         h('button', { class: 'btn', onclick: () => go('scenarios', 'failure'), text: 'Fail a service' }),
         h('button', { class: 'btn', onclick: () => go('architecture', 'broker'), text: 'Explore the Broker' }),
+        h('button', { class: 'btn', onclick: () => go('town'), text: 'Open the town' }),
         h('button', { class: 'btn ghost', onclick: () => go('terminal'), text: 'Open the terminal' })))));
 }
 
@@ -128,6 +129,7 @@ export function architecture(root, pick) {
     h('p', { class: 'muted', text: `${DIVISIONS[c.division].name} · ${c.role}` }),
     h('p', { class: 'small' }, 'Simulated state: ', dot(S.status[selected]), ` ${S.status[selected]}`),
     c.buildNote ? h('div', { class: 'note' }, h('strong', { text: 'Real build. ' }), c.buildNote) : null,
+    selected === 'town' ? h('button', { class: 'btn', onclick: () => go('town'), text: 'Open the town (simulated data)' }) : null,
     h('h4', { text: 'Responsibilities' }), h('ul', {}, c.responsibilities.map((r) => h('li', { text: r }))),
     c.takesIn ? h('dl', { class: 'io' }, h('dt', { text: 'Takes in' }), h('dd', { text: c.takesIn }), h('dt', { text: 'Produces' }), h('dd', { text: c.produces })) : null,
     h('div', { class: 'maymay' },
