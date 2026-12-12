@@ -57,6 +57,109 @@
 
   <div class="view" id="v-about">
     <div class="grid two about">
+      <section class="panel span-all byline"><div class="panel-b">
+        <p class="by-name">Designed and built by <strong>Jackson Ewald</strong> &middot; <a href="https://github.com/JacksonEwald" rel="noopener noreferrer" target="_blank">github.com/JacksonEwald</a></p>
+        <p class="muted">The Citadel is my project: the architecture, the security model and the decisions behind it are mine. This page is a hands-on way to see how it fits together without touching the real thing.</p>
+      </div></section>
+
+      <section class="panel span-all"><header class="panel-h"><h3>How it all comes together: the life of one job</h3></header><div class="panel-b">
+        <p>Follow one request from start to finish. Most of these parts are designed and not built yet; the labels further down say which is which.</p>
+        <ol class="story">
+          <li><strong>An objective arrives.</strong> I ask for something, say "summarise this week's project notes". It lands with the Manager.</li>
+          <li><strong>The Manager plans.</strong> It breaks the objective into tasks. It can plan and ask for resources, but it can't grant access to anything, not even to itself.</li>
+          <li><strong>The Foreman staffs it.</strong> For every task it starts a brand-new Coal Miner and gives it a time and cost budget. If a task stalls or runs over, the Foreman stops it.</li>
+          <li><strong>The miner works sealed in.</strong> Each miner gets its own workspace in the Mine, with no direct route out. It can't see other miners and can't connect anywhere on its own.</li>
+          <li><strong>Every tool goes through the Broker.</strong> When a miner needs to search, read a file or call a service, it asks the Broker. The Broker checks the request against that task's list and refuses anything that isn't on it. When a request needs a key, the Broker adds it on the way out, so the miner never holds one. Every request is written down.</li>
+          <li><strong>The result waits.</strong> The miner leaves its output in the Depot and is removed. Nothing it saw or was told carries into the next task. The Depot runs nothing, and it won't release a result until a human has reviewed it.</li>
+          <li><strong>The Watchtower is watching the whole time.</strong> The Watcher records what runs and what changes. Nightwatch compares that against expected behaviour. A miner asking for a tool that isn't on its list, or a burst of failures, makes Nightwatch raise an alert and signal the Warden.</li>
+          <li><strong>Contain, don't crash.</strong> The Warden pauses or isolates only the part in trouble and keeps its state as evidence. Everything else keeps working. The Warden can take power away but can never give it back.</li>
+          <li><strong>A human closes the loop.</strong> I see it in the town: the sheriff's office lit up, someone in the jail, and a ledger saying why. Only I can let anything out, from Town Hall.</li>
+        </ol>
+        <p class="small muted">Try it: run <em>Suspicious activity</em> in the Scenarios tab, then press <em>Town view</em> and watch the sheriff's office and the jail.</p>
+      </div></section>
+
+      <section class="panel span-all"><header class="panel-h"><h3>The ideas that make it different</h3></header><div class="panel-b">
+        <dl class="princ">
+          <dt>Nobody marks their own homework</dt><dd>The part that does the work, the part that spots trouble and the part that stops it are three different components. None of them controls its own limits.</dd>
+          <dt>No AI in the security path</dt><dd>Nightwatch, the Warden, the Foreman and the Broker are plain rules. An AI can be talked into things by text it reads; a rule can't.</dd>
+          <dt>Agents never hold keys</dt><dd>Keys are added by the Broker on the way out. A miner that gets fooled has nothing to leak.</dd>
+          <dt>Disposable workers</dt><dd>A miner exists for one task and is then thrown away, so a bad instruction can't follow it into the next job.</dd>
+          <dt>Fail safe, not open</dt><dd>If a component that controls something goes down, that capability stops. It doesn't fall back to "allow".</dd>
+          <dt>A one-way switch</dt><dd>The Warden can only take power away. Giving it back is always a human decision.</dd>
+        </dl>
+      </div></section>
+
+      <section class="panel span-all"><header class="panel-h"><h3>The parts, one by one</h3></header><div class="panel-b">
+        <div class="cards">
+          <article class="card"><h4>Operator <span class="chip build-human">Human</span></h4>
+            <p>Me. I set objectives, review every result before it leaves, and I'm the only one who can restore anything that was contained.</p>
+            <p class="cool">The human is the final authority, not a rubber stamp at the end.</p></article>
+          <article class="card"><h4>The Watcher <span class="chip build-progress">In progress</span></h4>
+            <p>The eyes. It collects what's running, what changed and what's new, and turns it into readable reports and the feed the town draws from.</p>
+            <p class="never">Never: changes anything. It has no way to act.</p>
+            <p class="cool">The first Watchtower piece, because oversight gets built before anything is allowed to run. Being written in Python as its own service with its own identity.</p></article>
+          <article class="card"><h4>Nightwatch <span class="chip build-designed">Designed</span></h4>
+            <p>The judgement. It compares activity against what's expected and raises an alert when something looks wrong.</p>
+            <p class="never">Never: contains or stops anything, and never uses AI.</p>
+            <p class="cool">An alert is only a signal. A false alarm can't break anything on its own.</p></article>
+          <article class="card"><h4>Warden <span class="chip build-designed">Designed</span></h4>
+            <p>Containment. It can pause, isolate or stop one component and keep its state for review.</p>
+            <p class="never">Never: grants or restores anything, and never uses AI.</p>
+            <p class="cool">The worst a confused Warden can do is take power away, and that fails safe.</p></article>
+          <article class="card"><h4>The Manager <span class="chip build-designed">Designed</span></h4>
+            <p>The planner. It turns an objective into a task plan and puts the results back together.</p>
+            <p class="never">Never: grants access, to itself or anyone else.</p>
+            <p class="cool">It starts as fixed rules. A smarter planner can be added later without changing who is allowed to do what.</p></article>
+          <article class="card"><h4>The Foreman <span class="chip build-designed">Designed</span></h4>
+            <p>The supervisor. It starts a miner for each task, watches the clock and the budget, and retries or stops work that stalls.</p>
+            <p class="never">Never: enforces security (that's Watchtower's job) or uses AI.</p>
+            <p class="cool">Runaway jobs and runaway costs stop here.</p></article>
+          <article class="card"><h4>Coal Miners <span class="chip build-designed">Designed</span></h4>
+            <p>Temporary AI agents, one per task, doing the actual work.</p>
+            <p class="never">Never: hold long-lived keys, reach another miner's workspace or connect anywhere directly.</p>
+            <p class="cool">A miner tricked by something it reads is stuck in one room, with one task's tools and no keys, and it's gone when the task ends.</p></article>
+          <article class="card"><h4>The Mine <span class="chip build-designed">Designed</span></h4>
+            <p>The workplace. A separate workspace for every miner, with limits on time and resources.</p>
+            <p class="never">Never: gives a workspace a direct way out.</p>
+            <p class="cool">The damage a bad miner can do stays inside one workspace.</p></article>
+          <article class="card"><h4>The Broker <span class="chip build-designed">Designed</span></h4>
+            <p>The only door to tools, resources and keys. It allows what's on a task's list and refuses everything else.</p>
+            <p class="never">Never: allows something that wasn't permitted, hands a key to a miner, or uses AI.</p>
+            <p class="cool">One place to permit, limit and record. A refused request there is also one of Nightwatch's clearest signals.</p></article>
+          <article class="card"><h4>The Depot <span class="chip build-designed">Designed</span></h4>
+            <p>Storage. It holds each task's inputs and outputs, kept separate and traceable to the task that made them.</p>
+            <p class="never">Never: runs anything, or releases a result nobody reviewed.</p>
+            <p class="cool">Nothing an agent makes reaches the real world without a human seeing it first.</p></article>
+          <article class="card"><h4>Town interface <span class="chip build-built">Built</span></h4>
+            <p>My control room, drawn as a frontier town. Every building is a component with a status ledger and an event wire, and it can send alerts to my phone.</p>
+            <p class="never">Never: grants permissions, or reaches a building any way except through its Gate.</p>
+            <p class="cool">Every building has a keeper (its own Linux user), a window (a read-only status feed) and a door (a Gate). Orders from the town come from a fixed list. Each one is signed, re-checked when it arrives and can't be replayed, and an order can approve or stop but never grant.</p></article>
+          <article class="card"><h4>The Press <span class="chip build-built">Built</span></h4>
+            <p>A newsroom that turns my ideas into short videos. AI proposes and writes, code checks every piece, and each video is rendered and checked (not blank, not frozen, right length) before I see it.</p>
+            <p class="never">Never: posts anything I didn't approve, or holds the posting key.</p>
+            <p class="cool">The Citadel's rule running for real: AI does the creative work, rules check it, a human approves it, and the key sits with a separate no-AI account that can't be talked into anything.</p></article>
+        </div>
+      </div></section>
+
+      <section class="panel span-all"><header class="panel-h"><h3>The town, building by building</h3></header><div class="panel-b">
+        <p>The town is the interface: a component isn't on a list somewhere, it's a building on Main Street. When something happens, you see it on the building, and its ledger tells you why.</p>
+        <table class="grid-t town-t"><thead><tr><th>Building</th><th>Stands for</th><th>What you'll see</th></tr></thead><tbody>
+          <tr><td>Telegraph Office</td><td>The Watcher</td><td>Every message on the wire passes through here and gets written into reports. It can't arrest anyone.</td></tr>
+          <tr><td>Sheriff's Office</td><td>Nightwatch</td><td>Glows red with an ALERT poster when something looks wrong.</td></tr>
+          <tr><td>Jail</td><td>Warden</td><td>Turns purple and reads LOCKED UP. The ledger names who's inside and why. Only Town Hall can let them out.</td></tr>
+          <tr><td>Mine Office</td><td>The Manager</td><td>Takes orders and plans the work. It asks for tools but never hands them out.</td></tr>
+          <tr><td>Foreman's Shack</td><td>The Foreman</td><td>Sends crews in, watches the clock and the budget, and calls them out.</td></tr>
+          <tr><td>Mine entrance</td><td>The Mine</td><td>Where miners go in, one job each. Shows a NOTICE when a miner inside is flagged.</td></tr>
+          <tr><td>Trading Post</td><td>The Broker</td><td>The only counter for tools. NOTICE when it refuses a request; CLOSED when it's down, and then nobody gets tools.</td></tr>
+          <tr><td>Rail Depot</td><td>The Depot</td><td>Finished loads wait on the platform until they're inspected.</td></tr>
+          <tr><td>Town Hall</td><td>Operator</td><td>My desk. Everything waiting on a human lands here, oldest first.</td></tr>
+          <tr><td>Newspaper Office</td><td>The Press</td><td>The newsroom that turns ideas into short videos.</td></tr>
+          <tr><td>Theater</td><td>The Press</td><td>The screening room. Every video plays here and gets checked before I watch it.</td></tr>
+          <tr><td>Empty lot</td><td>Future systems</td><td>Room for the next building.</td></tr>
+        </tbody></table>
+        <p class="small muted">The street matters too: telegraph poles and wires are the event system running between every building, the lanterns carry each building's status at night, and the ore cart carries a finished load from the mine to the depot.</p>
+      </div></section>
+
       <section class="panel"><header class="panel-h"><h3>What The Citadel is</h3></header><div class="panel-b">
         <p>The Citadel is an ecosystem for running AI agents safely. Agents do the work. Separate, independent components decide what they may do and enforce it.</p>
         <blockquote>No AI agent is trusted to enforce its own security boundaries.</blockquote>
@@ -112,7 +215,7 @@
   </div>
 </main>
 <div class="town-ov" id="town" hidden role="dialog" aria-label="The Citadel town view (simulated data)"></div>
-<footer class="foot muted small">Citadel Explorer &middot; simulated, fictional data &middot; &copy; 2026 JacksonEwald, all rights reserved</footer>
+<footer class="foot muted small">Citadel Explorer &middot; simulated, fictional data &middot; &copy; 2026 Jackson Ewald, all rights reserved</footer>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>
