@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="An interactive simulation of The Citadel's architecture: an AI-agent ecosystem built around separation of duties, deny-by-default access and human-controlled recovery.">
+<title>Citadel Explorer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230e110f'/%3E%3Cpath d='M3 13V6l2-2v2h2V3h2v3h2V4l2 2v7z' fill='%235fae7b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="brand-n">CITADEL</span><span class="brand-s">explorer</span>
+    <span class="sim" title="Everything on this page is simulated">SIMULATION</span>
+  </div>
+  <div class="top-r">
+    <span class="pill" id="overall">Nominal</span>
+    <span class="clock" title="Simulated clock. It only moves when you act."><span class="muted">sim</span> <span id="clock">14:12:00</span></span>
+    <button class="btn ghost sm" id="reset" type="button">Reset</button>
+  </div>
+</header>
+<p class="disclaimer">This is an interactive simulation of Citadel's architecture. Commands and system operations are simulated and do not interact with live infrastructure.</p>
+
+<nav class="tabs" aria-label="Sections">
+  <a href="#command-centre" data-tab="command-centre">Command Centre</a>
+  <a href="#architecture" data-tab="architecture">Architecture</a>
+  <a href="#terminal" data-tab="terminal">Terminal</a>
+  <a href="#scenarios" data-tab="scenarios">Scenarios</a>
+  <a href="#activity" data-tab="activity">Activity</a>
+  <a href="#about" data-tab="about">About</a>
+</nav>
+
+<main>
+  <div class="view" id="v-command-centre"></div>
+  <div class="view" id="v-architecture"></div>
+
+  <div class="view" id="v-terminal">
+    <section class="panel term-panel">
+      <header class="panel-h"><h3>citadel-sim terminal</h3><span class="muted small">predefined commands only &middot; nothing runs on a real machine</span></header>
+      <div class="term" id="term" aria-live="polite"></div>
+      <form class="term-in" id="term-form" autocomplete="off">
+        <label for="term-input" class="prompt">visitor@citadel-sim:~$</label>
+        <input id="term-input" spellcheck="false" autocapitalize="off" aria-label="Terminal command">
+      </form>
+      <div class="chips" id="term-chips"></div>
+    </section>
+  </div>
+
+  <div class="view" id="v-scenarios"></div>
+  <div class="view" id="v-activity"></div>
+
+  <div class="view" id="v-about">
+    <div class="grid two about">
+      <section class="panel"><header class="panel-h"><h3>What The Citadel is</h3></header><div class="panel-b">
+        <p>The Citadel is an ecosystem for running AI agents safely. Agents do the work. Separate, independent components decide what they may do and enforce it.</p>
+        <blockquote>No AI agent is trusted to enforce its own security boundaries.</blockquote>
+        <p>It is split into three divisions: <strong>Watchtower</strong> watches and contains, <strong>Coalmine</strong> does the work with temporary agents, and <strong>Other Systems</strong> connect through defined interfaces. No division has unrestricted authority over another.</p>
+      </div></section>
+      <section class="panel"><header class="panel-h"><h3>Why I'm building it</h3></header><div class="panel-b">
+        <p>AI agents are usually given broad, standing access and asked to behave. An agent can be wrong, and it can be manipulated by text it reads. The Citadel is my answer to four problems:</p>
+        <ul>
+          <li><strong>Too much access.</strong> Agents get per-task permissions that end with the task.</li>
+          <li><strong>Agents policing themselves.</strong> Limits are enforced by rule-based components and infrastructure, never by the agent.</li>
+          <li><strong>One failure taking everything down.</strong> A component can be contained without stopping the rest.</li>
+          <li><strong>Invisible autonomy.</strong> Every action is an event, and every result waits for a human.</li>
+        </ul>
+      </div></section>
+      <section class="panel"><header class="panel-h"><h3>Architectural philosophy</h3></header><div class="panel-b">
+        <ul>
+          <li>Independent components over a monolith.</li>
+          <li>Defined permissions over unrestricted access; deny by default.</li>
+          <li>Detection and enforcement in separate components, with no AI in either.</li>
+          <li>Containment and recovery over prevention alone; fail safe, not open.</li>
+          <li>Human oversight over blind autonomy: restoring anything is a human decision.</li>
+          <li>Oversight is built before anything executes.</li>
+        </ul>
+      </div></section>
+      <section class="panel"><header class="panel-h"><h3>What is actually built</h3></header><div class="panel-b">
+        <table class="grid-t"><thead><tr><th>Part</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Architecture, security model, threat model, permission model, event catalogue, decision log</td><td class="ok">Written</td></tr>
+          <tr><td>Town interface: the operator's visual console (TypeScript, SVG, Node)</td><td class="ok">Built, running</td></tr>
+          <tr><td>Gate: fixed, signed operator orders, re-checked on arrival, no replays</td><td class="ok">Built, running</td></tr>
+          <tr><td>The Press: an Other System that makes videos with a human approving each step</td><td class="ok">Built, running</td></tr>
+          <tr><td>The Watcher (Python), written by hand</td><td class="warn">In progress</td></tr>
+          <tr><td>Nightwatch, Warden, Manager, Foreman, Miners, Mine, Broker, Depot</td><td class="muted">Designed, not built</td></tr>
+          <tr><td>Dedicated environment</td><td class="muted">Planned</td></tr>
+        </tbody></table>
+        <p class="small muted">The scenarios on this page show the designed behaviour of parts that are not built yet. They are labelled that way wherever they appear.</p>
+      </div></section>
+      <section class="panel"><header class="panel-h"><h3>Technologies and concepts</h3></header><div class="panel-b">
+        <dl class="princ">
+          <dt>Linux</dt><dd>A separate Linux user per component; hardened systemd units (read-only system, no home directories, no new privileges, private /tmp, memory caps).</dd>
+          <dt>Networking</dt><dd>Services listen only on localhost and a private mesh VPN, with a host firewall. Remote access goes through an outbound tunnel behind an identity-aware access proxy, so no public inbound ports are open.</dd>
+          <dt>Security architecture</dt><dd>Least privilege, deny by default, separation of duties, threat modelling, a public/private disclosure policy, decision records.</dd>
+          <dt>Software</dt><dd>Python, TypeScript, Node.js, SVG interfaces, strict Content Security Policy, Web Push, headless-browser rendering, automated tests.</dd>
+          <dt>Process</dt><dd>A private engineering repository and a public development repository; public material is a reviewed export.</dd>
+          <dt>This explorer</dt><dd>Plain HTML, CSS and JavaScript modules. No dependencies, no backend, no AI calls, no network requests. A deterministic engine with a clock that only moves when you act.</dd>
+        </dl>
+      </div></section>
+      <section class="panel"><header class="panel-h"><h3>How it's built, and where to read more</h3></header><div class="panel-b">
+        <p>I build with AI-assisted development. The architecture, the decisions and the reviews are mine, and I'm writing The Watcher by hand as I learn to write every component myself.</p>
+        <p>Public development log: <a href="https://github.com/JacksonEwald/The-Citadel-Development" rel="noopener noreferrer" target="_blank">The-Citadel-Development on GitHub</a>.</p>
+        <p class="disclaimer-in">This is an interactive simulation of Citadel's architecture. Commands and system operations are simulated and do not interact with live infrastructure.</p>
+      </div></section>
+    </div>
+  </div>
+</main>
+<footer class="foot muted small">Citadel Explorer &middot; simulated, fictional data &middot; &copy; 2026 JacksonEwald, all rights reserved</footer>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
